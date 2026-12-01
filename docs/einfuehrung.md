@@ -66,22 +66,15 @@ Alle Aufgaben mit Bewertungskriterien: **[MTA-Module → Zwischenprüfung](mta-m
 
 Abwehrender Brandschutz und technischer Hilfsdienst sind eine **Pflichtaufgabe der Gemeinde**. Dazu muss die Gemeinde Feuerwehren **aufstellen, ausrüsten und unterhalten**.
 
-```
-Staat (Landrat / Landratsamt)
-    ↓
-Kreisbrandrat (KBR)
-    ↓
-Kreisbrandinspektor (KBI) – Inspektionsbereich
-    ↓
-Kreisbrandmeister (KBM)
-
-Gemeinde → Freiwillige Feuerwehr Goldkronach
-    ↓
-Kommandant
-    ↓
-Züge (nur bei größeren Wehren) / Gruppen / Staffeln
-    ↓
-Trupps (Truppführer + Truppmann)
+```mermaid
+flowchart TD
+    S1["Staat<br/>Landrat / Landratsamt"] --> S2["Kreisbrandrat (KBR)"]
+    S2 --> S3["Kreisbrandinspektor (KBI)<br/>Inspektionsbereich"]
+    S3 --> S4["Kreisbrandmeister (KBM)"]
+    G1["Gemeinde"] --> G2["Freiwillige Feuerwehr Goldkronach"]
+    G2 --> G3["Kommandant"]
+    G3 --> G4["Züge (nur bei größeren Wehren)<br/>Gruppen / Staffeln"]
+    G4 --> G5["Trupps<br/>Truppführer + Truppmann"]
 ```
 
 Die **Feuerwehrverbände** (Kreis-, Bezirks- und Landesfeuerwehrverband) stehen **nicht** in dieser Befehlskette. Sie sind Interessenvertretungen der Feuerwehren.

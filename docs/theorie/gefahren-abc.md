@@ -195,13 +195,16 @@ ABC-Gefahrstoffe erkennst du an Gefahrzetteln, Gefahrensymbolen, Hinweisschilder
 
 Orangefarbene Warntafeln kennzeichnen **Straßen- und Schienenfahrzeuge, die gefährliche Stoffe ab bestimmten Mengen befördern**. Es gibt sie ohne Ziffern (allgemeiner Hinweis auf Gefahrgut) und mit Ziffern.
 
-```
-   ┌─────────────┐
-   │     33      │   ← Nummer zur Kennzeichnung der Gefahr
-   ├─────────────┤
-   │    1203     │   ← Nummer zur Kennzeichnung des Stoffes (UN-Nummer)
-   └─────────────┘
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 150" width="470" height="150" role="img" aria-label="Orangefarbene Warntafel mit Nummer 33 (Gefahr) oben und 1203 (Stoff) unten" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <rect x="10" y="12" width="160" height="120" rx="6" fill="#f57c00" stroke="#000" stroke-width="6"/>
+  <line x1="10" y1="72" x2="170" y2="72" stroke="#000" stroke-width="5"/>
+  <text x="90" y="56" text-anchor="middle" font-size="38" font-weight="700" fill="#000">33</text>
+  <text x="90" y="116" text-anchor="middle" font-size="38" font-weight="700" fill="#000">1203</text>
+  <line x1="182" y1="42" x2="206" y2="42" stroke="currentColor" stroke-width="2"/>
+  <line x1="182" y1="102" x2="206" y2="102" stroke="currentColor" stroke-width="2"/>
+  <text x="214" y="38" font-size="15" fill="currentColor"><tspan x="214" dy="0">Nummer zur Kennzeichnung</tspan><tspan x="214" dy="18">der Gefahr</tspan></text>
+  <text x="214" y="98" font-size="15" fill="currentColor"><tspan x="214" dy="0">Nummer zur Kennzeichnung</tspan><tspan x="214" dy="18">des Stoffes (UN-Nummer)</tspan></text>
+</svg>
 
 - **Oben: Nummer zur Kennzeichnung der Gefahr**, 2 oder 3 Ziffern. Die erste Ziffer gibt die Hauptgefahr an.
 - **Unten: Nummer zur Kennzeichnung des Stoffes (UN-Nummer).** Beispiel aus der Ausbildung: UN 1170 ist Ethanol. Häufig auf der Straße: **33 / 1203** = **Benzin** (Ottokraftstoff), **30 / 1202** = **Diesel** bzw. leichtes Heizöl.

@@ -47,14 +47,14 @@ Die Stärke einer Einheit wird als **Führer / Mannschaft / Gesamt** angegeben, 
 
 Die Einheitsführer heißen entsprechend **Truppführer, Staffelführer, Gruppenführer, Zugführer**.
 
-```
-GRUPPE (1/8/9)
-
-            Gruppenführer (Einheitsführer)
-                       │
-   ┌────────┬──────────┼───────────┬────────────┐
-Maschinist  Melder  Angriffstrupp  Wassertrupp  Schlauchtrupp
-                     ATF + ATM     WTF + WTM    STF + STM
+```mermaid
+flowchart LR
+    GF["<b>Gruppe (1/8/9)</b><br/>Gruppenführer<br/>(Einheitsführer)"]
+    GF --> MA["Maschinist"]
+    GF --> ME["Melder"]
+    GF --> AT["Angriffstrupp<br/>ATF + ATM"]
+    GF --> WT["Wassertrupp<br/>WTF + WTM"]
+    GF --> ST["Schlauchtrupp<br/>STF + STM"]
 ```
 
 !!! tip "Merkregel"
@@ -232,18 +232,12 @@ Der **Einheitsführer befiehlt die Lage** des Verteilers, z. B. „Verteiler zur
 
 ### Belegung der Abgänge (in Fließrichtung gesehen)
 
-```
-              B-Leitung (Zulauf vom Fahrzeug)
-                         │
-                         ▼
-                ┌─────────────────┐
-                │    VERTEILER    │
-                └──┬─────┬─────┬──┘
-                   │     │     │
-                links  Mitte  rechts
-               1. Rohr 3. Rohr 2. Rohr
-                       Sonder-
-                       rohre
+```mermaid
+flowchart TD
+    B["B-Leitung<br/>(Zulauf vom Fahrzeug)"] --> V{{"Verteiler"}}
+    V --> L["links<br/>1. Rohr"]
+    V --> M["Mitte<br/>3. Rohr / Sonderrohre"]
+    V --> R["rechts<br/>2. Rohr"]
 ```
 
 | Abgang | Belegung |

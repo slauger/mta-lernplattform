@@ -66,22 +66,15 @@ graph LR
 
 Протипожежний захист (abwehrender Brandschutz) і технічна допомога (technischer Hilfsdienst) – це **обов'язкове завдання громади** (Pflichtaufgabe der Gemeinde). Для цього громада має **створювати, оснащувати й утримувати** пожежні команди.
 
-```
-Держава (Landrat / Landratsamt – голова району / районна адміністрація)
-    ↓
-Kreisbrandrat (KBR)
-    ↓
-Kreisbrandinspektor (KBI) – інспекційний округ
-    ↓
-Kreisbrandmeister (KBM)
-
-Громада (Gemeinde) → добровільна пожежна команда Goldkronach
-    ↓
-Командир (Kommandant)
-    ↓
-Взводи (Züge, лише у великих командах) / відділення (Gruppen) / розрахунки (Staffeln)
-    ↓
-Ланки (Trupps: командир ланки + член ланки)
+```mermaid
+flowchart TD
+    S1["Держава<br/>Landrat / Landratsamt<br/>(голова району / районна адміністрація)"] --> S2["Kreisbrandrat (KBR)"]
+    S2 --> S3["Kreisbrandinspektor (KBI)<br/>інспекційний округ"]
+    S3 --> S4["Kreisbrandmeister (KBM)"]
+    G1["Громада (Gemeinde)"] --> G2["Добровільна пожежна команда Goldkronach"]
+    G2 --> G3["Командир (Kommandant)"]
+    G3 --> G4["Взводи (Züge, лише у великих командах)<br/>відділення (Gruppen) / розрахунки (Staffeln)"]
+    G4 --> G5["Ланки (Trupps)<br/>командир ланки + член ланки"]
 ```
 
 **Пожежні спілки** (Feuerwehrverbände: районна, окружна та земельна) **не** входять до цього ланцюга командування. Вони представляють інтереси пожежних команд.

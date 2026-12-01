@@ -47,14 +47,14 @@
 
 Соответственно командиров подразделений называют **Truppführer, Staffelführer, Gruppenführer, Zugführer** (командир звена, полуотделения, отделения, взвода).
 
-```
-GRUPPE (1/8/9)
-
-            Gruppenführer (Einheitsführer)
-                       │
-   ┌────────┬──────────┼───────────┬────────────┐
-Maschinist  Melder  Angriffstrupp  Wassertrupp  Schlauchtrupp
-                     ATF + ATM     WTF + WTM    STF + STM
+```mermaid
+flowchart LR
+    GF["<b>Отделение (Gruppe) 1/8/9</b><br/>Командир отделения (Gruppenführer)<br/>командир подразделения (Einheitsführer)"]
+    GF --> MA["Машинист (Maschinist)"]
+    GF --> ME["Связной (Melder)"]
+    GF --> AT["Атакующее звено (Angriffstrupp)<br/>ATF + ATM"]
+    GF --> WT["Водяное звено (Wassertrupp)<br/>WTF + WTM"]
+    GF --> ST["Рукавное звено (Schlauchtrupp)<br/>STF + STM"]
 ```
 
 !!! tip "Правило для запоминания"
@@ -237,21 +237,13 @@ Maschinist  Melder  Angriffstrupp  Wassertrupp  Schlauchtrupp
 
 ### Распределение выходов (если смотреть по направлению потока воды) {#belegung-der-abgange-in-flierichtung-gesehen}
 
+```mermaid
+flowchart TD
+    B["Линия B (B-Leitung)<br/>от автомобиля"] --> V{{"Разветвление (Verteiler)"}}
+    V --> L["слева (links)<br/>1-й ствол"]
+    V --> M["посередине (Mitte)<br/>3-й ствол / специальные стволы (Sonderrohre)"]
+    V --> R["справа (rechts)<br/>2-й ствол"]
 ```
-              B-Leitung (Zulauf vom Fahrzeug)
-                         │
-                         ▼
-                ┌─────────────────┐
-                │    VERTEILER    │
-                └──┬─────┬─────┬──┘
-                   │     │     │
-                links  Mitte  rechts
-               1. Rohr 3. Rohr 2. Rohr
-                       Sonder-
-                       rohre
-```
-
-(B-Leitung = линия B от автомобиля; links / Mitte / rechts = слева / посередине / справа; Rohr = ствол; Sonderrohre = специальные стволы)
 
 | Выход | Распределение |
 |--------|----------|

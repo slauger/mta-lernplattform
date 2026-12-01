@@ -52,14 +52,20 @@ Das Hinweisschild zeigt die **Position des Hydranten** und den **Durchmesser der
 
 Das Schild ist **weiß mit rotem Rand** und schwarzer Schrift.
 
-```
-   ┌───────────────────┐
-   │       H 100       │   ← H = Hydrant, 100 = lichte Weite der Leitung in mm
-   │  1,5  ┃           │   ← 1,5 m nach links (vom Betrachter aus gesehen)
-   │ ━━━━━━╋━━━━━━     │
-   │       ┃ 4,2       │   ← 4,2 m vor dem Schild
-   └───────────────────┘
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" width="520" height="190" role="img" aria-label="Hydrantenschild H 100 mit den Maßen 1,5 und 4,2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <rect x="10" y="10" width="200" height="170" rx="10" fill="#fff" stroke="#d32f2f" stroke-width="8"/>
+  <text x="110" y="62" text-anchor="middle" font-size="40" font-weight="700" fill="#000">H 100</text>
+  <line x1="40" y1="122" x2="180" y2="122" stroke="#000" stroke-width="6"/>
+  <line x1="110" y1="86" x2="110" y2="160" stroke="#000" stroke-width="6"/>
+  <text x="76" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#000">1,5</text>
+  <text x="144" y="152" text-anchor="middle" font-size="24" font-weight="700" fill="#000">4,2</text>
+  <line x1="222" y1="48" x2="246" y2="48" stroke="currentColor" stroke-width="2"/>
+  <line x1="222" y1="104" x2="246" y2="104" stroke="currentColor" stroke-width="2"/>
+  <line x1="222" y1="152" x2="246" y2="152" stroke="currentColor" stroke-width="2"/>
+  <text x="254" y="44" font-size="15" fill="currentColor"><tspan x="254" dy="0">H = Hydrant, 100 = lichte Weite</tspan><tspan x="254" dy="18">der Leitung in mm</tspan></text>
+  <text x="254" y="100" font-size="15" fill="currentColor"><tspan x="254" dy="0">1,5 m nach links</tspan><tspan x="254" dy="18">(vom Betrachter aus gesehen)</tspan></text>
+  <text x="254" y="157" font-size="15" fill="currentColor"><tspan x="254" dy="0">4,2 m vor dem Schild</tspan></text>
+</svg>
 
 !!! example "Lesen"
     Du stehst vor dem Schild und schaust es an. Der Hydrant liegt dann **1,5 m nach links** versetzt und **4,2 m vor dem Schild**, also vom Schild aus in deine Richtung. Der Abstand des Schildes vom Hydranten soll 10 m nicht überschreiten (DIN 4066, so auch Werknorm WN 314 der Berliner Wasserbetriebe).
@@ -144,13 +150,25 @@ Entnahmestellen der unabhängigen Löschwasserversorgung erkennst du am **Hinwei
 
 ### Aufbau der Saugleitung
 
-```
-   Pumpe ◄═══ A-Saugschlauch ═══ A-Saugschlauch ═══╗
-                                                    ║
-                     Wasseroberfläche  ~~~~~~~~~~~~~║~~~~~~~
-                                                    ║  mind. 30 cm
-                                                 [Saugkorb]
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Saugleitung: Pumpe, zwei A-Saugschläuche, Saugkorb mindestens 30 cm unter der Wasseroberfläche" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <path d="M0 96 H250 L280 150" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="236" y="150" width="244" height="120" fill="#1e88e5" fill-opacity="0.15"/>
+  <path d="M236 150 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+  <rect x="16" y="46" width="86" height="50" rx="6" fill="#d32f2f"/>
+  <text x="59" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Pumpe</text>
+  <path d="M102 66 H316 Q330 66 330 80 V214" fill="none" stroke="#546e7a" stroke-width="9" stroke-linecap="round"/>
+  <rect x="204" y="58" width="10" height="16" rx="2" fill="#263238"/>
+  <rect x="318" y="214" width="24" height="28" rx="3" fill="#263238" stroke="#90a4ae" stroke-width="1.5"/>
+  <path d="M322 220 h16 M322 226 h16 M322 232 h16 M322 238 h16" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="153" y="50" text-anchor="middle" font-size="14" fill="currentColor">A-Saugschlauch</text>
+  <text x="344" y="112" font-size="14" fill="currentColor">A-Saugschlauch</text>
+  <text x="470" y="140" text-anchor="end" font-size="14" fill="#1e88e5">Wasseroberfläche</text>
+  <line x1="380" y1="152" x2="380" y2="212" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="372" y1="152" x2="388" y2="152" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="372" y1="214" x2="388" y2="214" stroke="currentColor" stroke-width="1.5"/>
+  <text x="394" y="188" font-size="14" font-weight="600" fill="currentColor">mind. 30 cm</text>
+  <text x="350" y="256" font-size="14" fill="currentColor">Saugkorb</text>
+</svg>
 
 | Wer | Aufgabe |
 |-----|---------|
