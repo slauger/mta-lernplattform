@@ -93,6 +93,7 @@
   <div class="lang">
     <button data-lang="de">Deutsch</button>
     <button data-lang="uk">Українська</button>
+    <button data-lang="ru">Русский</button>
   </div>
 </header>
 
@@ -126,66 +127,77 @@
 // Werte nach Merkblatt 5.002 „Löschmittel – Löschverfahren“, Anlage 1 (SFS Würzburg).
 // j = geeignet, b = bedingt geeignet, x = gefährlich, '' = nicht zweckmäßig, null = keine Angabe
 const SPALTEN = [
-  {k:'A', de:'feste Stoffe', uk:'тверді речовини'},
-  {k:'B', de:'Flüssigkeiten', uk:'рідини'},
-  {k:'C', de:'Gase', uk:'гази'},
-  {k:'D', de:'Metalle', uk:'метали'},
-  {k:'F', de:'Speiseöle/-fette', uk:'харчові олії/жири'},
-  {el:true, de:'bis 1.000 V', uk:'до 1.000 В'},
-  {el:true, de:'über 1.000 V', uk:'понад 1.000 В'},
+  {k:'A', de:'feste Stoffe', uk:'тверді речовини', ru:'твёрдые вещества'},
+  {k:'B', de:'Flüssigkeiten', uk:'рідини', ru:'жидкости'},
+  {k:'C', de:'Gase', uk:'гази', ru:'газы'},
+  {k:'D', de:'Metalle', uk:'метали', ru:'металлы'},
+  {k:'F', de:'Speiseöle/-fette', uk:'харчові олії/жири', ru:'пищевые масла/жиры'},
+  {el:true, de:'bis 1.000 V', uk:'до 1.000 В', ru:'до 1.000 В'},
+  {el:true, de:'über 1.000 V', uk:'понад 1.000 В', ru:'свыше 1.000 В'},
 ];
 
 const GRUPPEN = {
-  wasser:{de:'Wasser / Netzmittel', uk:'Вода / змочувач'},
-  schaum:{de:'Schaum', uk:'Піна'},
-  pulver:{de:'Löschpulver', uk:'Порошок'},
+  wasser:{de:'Wasser / Netzmittel', uk:'Вода / змочувач', ru:'Вода / смачиватель'},
+  schaum:{de:'Schaum', uk:'Піна', ru:'Пена'},
+  pulver:{de:'Löschpulver', uk:'Порошок', ru:'Порошок'},
 };
 
 const MITTEL = [
-  {g:'wasser', name:{de:'Vollstrahl', uk:'Компактний струмінь'},
+  {g:'wasser', name:{de:'Vollstrahl', uk:'Компактний струмінь', ru:'Компактная струя'},
    w:['j','','','x','x','b','b'], fn:[0,0,0,0,0,1,1],
    info:{de:'Wasser kühlt und ist das Löschmittel für Brandklasse A. Bei Metallbränden reagiert es heftig zu brennbarem Wasserstoff (Knallgasgefahr), bei Fettbränden kommt es zur Fettexplosion. Löschwasser ist durch gelöste Salze immer elektrisch leitfähig: in elektrischen Anlagen nur mit den Mindestabständen nach DIN VDE 0132, der Vollstrahl ist dort nur bedingt geeignet.',
-         uk:'Вода охолоджує і є засобом гасіння для класу A. З палаючими металами вода бурхливо реагує з утворенням горючого водню (небезпека гримучого газу), на жирах спричиняє вибух жиру. Вода для гасіння через розчинені солі завжди проводить струм: в електроустановках лише з мінімальними відстанями за DIN VDE 0132, компактний струмінь там лише умовно придатний.'}},
-  {g:'wasser', name:{de:'Sprühstrahl', uk:'Розпилений струмінь'},
+         uk:'Вода охолоджує і є засобом гасіння для класу A. З палаючими металами вода бурхливо реагує з утворенням горючого водню (небезпека гримучого газу), на жирах спричиняє вибух жиру. Вода для гасіння через розчинені солі завжди проводить струм: в електроустановках лише з мінімальними відстанями за DIN VDE 0132, компактний струмінь там лише умовно придатний.',
+         ru:'Вода охлаждает и является огнетушащим веществом для класса A. С горящими металлами вода бурно реагирует с образованием горючего водорода (опасность гремучего газа), на жирах вызывает взрыв жира. Вода для тушения из-за растворённых солей всегда проводит ток: в электроустановках только с минимальными расстояниями по DIN VDE 0132, компактная струя там лишь условно пригодна.'}},
+  {g:'wasser', name:{de:'Sprühstrahl', uk:'Розпилений струмінь', ru:'Распылённая струя'},
    w:['j','','','x','x','j','j'], fn:[0,0,0,0,0,1,1],
    info:{de:'Der Sprühstrahl kühlt besser als der Vollstrahl, weil die Tropfen feiner sind. Gefahren bei D und F wie beim Vollstrahl. In elektrischen Anlagen geeignet, wenn die Mindestabstände nach DIN VDE 0132 eingehalten werden. Netzmittel (0,1–0,3 % Zusatz) senken die Oberflächenspannung, damit das Wasser besser in gepresstes oder schlecht benetzbares Brandgut eindringt.',
-         uk:'Розпилений струмінь охолоджує краще за компактний, бо краплі дрібніші. Небезпеки для D і F такі самі, як у компактного струменя. В електроустановках придатний за дотримання мінімальних відстаней за DIN VDE 0132. Змочувачі (Netzmittel, добавка 0,1–0,3 %) знижують поверхневий натяг, щоб вода краще проникала в спресовані або погано змочувані матеріали.'}},
-  {g:'schaum', name:{de:'CAFS (Druckluftschaum)', uk:'CAFS (піна зі стисненим повітрям)'},
+         uk:'Розпилений струмінь охолоджує краще за компактний, бо краплі дрібніші. Небезпеки для D і F такі самі, як у компактного струменя. В електроустановках придатний за дотримання мінімальних відстаней за DIN VDE 0132. Змочувачі (Netzmittel, добавка 0,1–0,3 %) знижують поверхневий натяг, щоб вода краще проникала в спресовані або погано змочувані матеріали.',
+         ru:'Распылённая струя охлаждает лучше компактной, потому что капли мельче. Опасности для D и F такие же, как у компактной струи. В электроустановках пригодна при соблюдении минимальных расстояний по DIN VDE 0132. Смачиватели (Netzmittel, добавка 0,1–0,3 %) снижают поверхностное натяжение, чтобы вода лучше проникала в спрессованные или плохо смачиваемые материалы.'}},
+  {g:'schaum', name:{de:'CAFS (Druckluftschaum)', uk:'CAFS (піна зі стисненим повітрям)', ru:'CAFS (пена со сжатым воздухом)'},
    w:['j','j','','','j','x','x'], fn:[0,0,0,0,0,2,0],
    info:{de:'Druckluftschaum wird vorwiegend mit Class-A-Schaummittel erzeugt, haftet gut an senkrechten Flächen, kühlt und benetzt. Er ist für Brandklasse A gedacht und generell auch für B geeignet. Schaum enthält Wasser und darf nur in spannungsfreien Anlagen eingesetzt werden.',
-         uk:'Піну зі стисненим повітрям створюють переважно піноутворювачем класу A; вона добре тримається на вертикальних поверхнях, охолоджує і змочує. Призначена для класу A, загалом придатна і для B. Піна містить воду, тому її можна застосовувати лише в знеструмлених установках.'}},
-  {g:'schaum', name:{de:'Schwerschaum', uk:'Піна низької кратності'},
+         uk:'Піну зі стисненим повітрям створюють переважно піноутворювачем класу A; вона добре тримається на вертикальних поверхнях, охолоджує і змочує. Призначена для класу A, загалом придатна і для B. Піна містить воду, тому її можна застосовувати лише в знеструмлених установках.',
+         ru:'Пену со сжатым воздухом получают преимущественно пенообразователем класса A; она хорошо держится на вертикальных поверхностях, охлаждает и смачивает. Предназначена для класса A, в целом пригодна и для B. Пена содержит воду, поэтому её можно применять только в обесточенных установках.'}},
+  {g:'schaum', name:{de:'Schwerschaum', uk:'Піна низької кратності', ru:'Пена низкой кратности'},
    w:['b','j','','x','j','x','x'], fn:[0,0,0,0,0,0,0],
    info:{de:'Hauptlöschwirkung von Schaum ist das Ersticken durch Abdecken, daher ideal für Flüssigkeitsbrände (B). Schwerschaum hat einen hohen Wasseranteil und kühlt deshalb auch, was ihn bei glutbildenden Stoffen (A) bedingt einsetzbar macht. Nicht in elektrischen Anlagen unter Spannung.',
-         uk:'Головна дія піни – ізоляція (покриття), тому вона ідеальна для пожеж рідин (B). Піна низької кратності містить багато води й тому також охолоджує, через це вона умовно придатна для твердих речовин (A). Не застосовувати в електроустановках під напругою.'}},
-  {g:'schaum', name:{de:'Mittelschaum', uk:'Піна середньої кратності'},
+         uk:'Головна дія піни – ізоляція (покриття), тому вона ідеальна для пожеж рідин (B). Піна низької кратності містить багато води й тому також охолоджує, через це вона умовно придатна для твердих речовин (A). Не застосовувати в електроустановках під напругою.',
+         ru:'Главное действие пены – изоляция (покрытие), поэтому она идеальна для пожаров жидкостей (B). Пена низкой кратности содержит много воды и поэтому также охлаждает, из-за этого она условно пригодна для твёрдых веществ (A). Не применять в электроустановках под напряжением.'}},
+  {g:'schaum', name:{de:'Mittelschaum', uk:'Піна середньої кратності', ru:'Пена средней кратности'},
    w:['','j','','x','j','x','x'], fn:[0,0,0,0,0,0,0],
    info:{de:'Mit steigender Verschäumungszahl sinken Wasseranteil und Kühlwirkung. Mittelschaum erstickt durch Abdecken (B), für Glutbrände (A) ist er nicht zweckmäßig. Nicht in elektrischen Anlagen unter Spannung.',
-         uk:'Зі зростанням кратності зменшуються частка води й охолоджувальна дія. Піна середньої кратності гасить покриттям (B), для твердих тліючих речовин (A) вона недоцільна. Не застосовувати в електроустановках під напругою.'}},
-  {g:null, name:{de:'Kohlendioxid (CO₂)', uk:'Вуглекислий газ (CO₂)'},
+         uk:'Зі зростанням кратності зменшуються частка води й охолоджувальна дія. Піна середньої кратності гасить покриттям (B), для твердих тліючих речовин (A) вона недоцільна. Не застосовувати в електроустановках під напругою.',
+         ru:'С ростом кратности уменьшаются доля воды и охлаждающее действие. Пена средней кратности тушит покрытием (B), для твёрдых тлеющих веществ (A) она нецелесообразна. Не применять в электроустановках под напряжением.'}},
+  {g:null, name:{de:'Kohlendioxid (CO₂)', uk:'Вуглекислий газ (CO₂)', ru:'Углекислый газ (CO₂)'},
    w:['','j','j','x','','j','j'], fn:[0,0,0,0,0,1,1],
    info:{de:'CO₂ erstickt durch Verdrängen des Luftsauerstoffs: Brandklasse B (vorzugsweise als Schnee) und C (vorzugsweise als Gas). Bei Metallbränden reagiert es zu brennbarem und giftigem Kohlenstoffmonoxid. CO₂ leitet nicht, Mindestabstände 1 m bis 1.000 V und 5 m bis 380 kV. Tragbare CO₂-Löscher sind nur für Brandklasse B gekennzeichnet (Merkblatt 8.012). Achtung: CO₂ ist ein Atemgift.',
-         uk:'CO₂ гасить, витісняючи кисень повітря: клас B (переважно як сніг) і C (переважно як газ). На металах утворює горючий і отруйний чадний газ (CO). CO₂ не проводить струм, мінімальні відстані 1 м до 1.000 В і 5 м до 380 кВ. Переносні вуглекислотні вогнегасники позначені лише для класу B (Merkblatt 8.012). Увага: CO₂ – отрута для дихання (Atemgift).'}},
-  {g:'pulver', name:{de:'BC-Pulver', uk:'Порошок BC'},
+         uk:'CO₂ гасить, витісняючи кисень повітря: клас B (переважно як сніг) і C (переважно як газ). На металах утворює горючий і отруйний чадний газ (CO). CO₂ не проводить струм, мінімальні відстані 1 м до 1.000 В і 5 м до 380 кВ. Переносні вуглекислотні вогнегасники позначені лише для класу B (Merkblatt 8.012). Увага: CO₂ – отрута для дихання (Atemgift).',
+         ru:'CO₂ тушит, вытесняя кислород воздуха: класс B (преимущественно в виде снега) и C (преимущественно в виде газа). На металлах образует горючий и ядовитый угарный газ (CO). CO₂ не проводит ток, минимальные расстояния 1 м до 1.000 В и 5 м до 380 кВ. Переносные углекислотные огнетушители маркированы только для класса B (Merkblatt 8.012). Внимание: CO₂ – яд для дыхания (Atemgift).'}},
+  {g:'pulver', name:{de:'BC-Pulver', uk:'Порошок BC', ru:'Порошок BC'},
    w:['','j','j','','','j','j'], fn:[0,0,0,0,0,1,1],
    info:{de:'Flammbrandpulver: wirkt antikatalytisch (Inhibition) bei Bränden mit Flamme, also B und C. Auf Glut (A) wirkt es nicht. Pulver und Pulverwolke sind elektrisch nicht leitfähig, Abstände nach DIN VDE 0132 beachten. Nach dem Löschen besteht bei B Rückzündungsgefahr durch heiße Oberflächen.',
-         uk:'Порошок для полум\'яного горіння (Flammbrandpulver): діє антикаталітично (інгібування) на полум\'я, тобто B і C. На тління (A) не діє. Порошок і порошкова хмара не проводять струм, відстані за DIN VDE 0132 дотримувати. Після гасіння класу B є небезпека повторного займання від гарячих поверхонь.'}},
-  {g:'pulver', name:{de:'ABC-Pulver', uk:'Порошок ABC'},
+         uk:'Порошок для полум\'яного горіння (Flammbrandpulver): діє антикаталітично (інгібування) на полум\'я, тобто B і C. На тління (A) не діє. Порошок і порошкова хмара не проводять струм, відстані за DIN VDE 0132 дотримувати. Після гасіння класу B є небезпека повторного займання від гарячих поверхонь.',
+         ru:'Порошок для пламенного горения (Flammbrandpulver): действует антикаталитически (ингибирование) на пламя, то есть B и C. На тление (A) не действует. Порошок и порошковое облако не проводят ток, расстояния по DIN VDE 0132 соблюдать. После тушения класса B есть опасность повторного воспламенения от горячих поверхностей.'}},
+  {g:'pulver', name:{de:'ABC-Pulver', uk:'Порошок ABC', ru:'Порошок ABC'},
    w:['j','j','j','x','','j','x'], fn:[0,0,0,0,0,1,0],
    info:{de:'Glutbrandpulver: wirkt bei Flammen wie BC-Pulver und schmilzt zusätzlich auf Glut zu einer Glasur, die den Sauerstoff abhält (A). Das schmelzende Pulver bildet elektrisch leitfähige Beläge, deshalb über 1.000 V gefährlich. Nachteil: starke Verschmutzung der Brandstelle.',
-         uk:'Порошок для тліючого горіння (Glutbrandpulver): на полум\'я діє як BC, а на жарі ще й плавиться у глазур, що не пропускає кисень (A). Розплавлений порошок утворює струмопровідні нальоти, тому понад 1.000 В небезпечний. Недолік: сильне забруднення місця пожежі.'}},
-  {g:'pulver', name:{de:'D-Pulver (Metallbrandpulver)', uk:'Порошок D (для металів)'},
+         uk:'Порошок для тліючого горіння (Glutbrandpulver): на полум\'я діє як BC, а на жарі ще й плавиться у глазур, що не пропускає кисень (A). Розплавлений порошок утворює струмопровідні нальоти, тому понад 1.000 В небезпечний. Недолік: сильне забруднення місця пожежі.',
+         ru:'Порошок для тлеющего горения (Glutbrandpulver): на пламя действует как BC, а на жару ещё и плавится в глазурь, которая не пропускает кислород (A). Расплавленный порошок образует токопроводящие налёты, поэтому свыше 1.000 В опасен. Недостаток: сильное загрязнение места пожара.'}},
+  {g:'pulver', name:{de:'D-Pulver (Metallbrandpulver)', uk:'Порошок D (для металів)', ru:'Порошок D (для металлов)'},
    w:['','','','j','','j','x'], fn:[0,0,0,0,0,1,0],
    info:{de:'Meist Natrium- oder Kaliumchlorid. Schmilzt auf dem brennenden Metall zu einer dichten Kruste, Hauptlöschwirkung Ersticken. Wird über eine Pulverbrause fast drucklos aufgebracht, man muss also nah an den Brandherd heran.',
-         uk:'Переважно хлорид натрію або калію. Плавиться на палаючому металі в щільну кірку, головна дія – ізоляція. Подається через порошкову лійку майже без тиску, тож до осередку треба підходити близько.'}},
-  {g:null, name:{de:'Behelfslöschmittel (Sand, Zement, Kochsalz)', uk:'Підручні засоби (пісок, цемент, кухонна сіль)'},
+         uk:'Переважно хлорид натрію або калію. Плавиться на палаючому металі в щільну кірку, головна дія – ізоляція. Подається через порошкову лійку майже без тиску, тож до осередку треба підходити близько.',
+         ru:'Преимущественно хлорид натрия или калия. Плавится на горящем металле в плотную корку, главное действие – изоляция. Подаётся через порошковую лейку почти без давления, так что к очагу нужно подходить близко.'}},
+  {g:null, name:{de:'Behelfslöschmittel (Sand, Zement, Kochsalz)', uk:'Підручні засоби (пісок, цемент, кухонна сіль)', ru:'Подручные средства (песок, цемент, поваренная соль)'},
    w:['','b','','j','','','x'], fn:[0,0,0,0,0,0,0],
    info:{de:'Größere Metallbrände werden mit Metallbrandpulver oder Behelfslöschmitteln gelöscht, möglichst mit trockenem Sand. Für Flüssigkeitsbrände nur bedingt geeignet.',
-         uk:'Великі пожежі металів гасять порошком для металів або підручними засобами, найкраще сухим піском. Для пожеж рідин лише умовно придатні.'}},
-  {g:null, name:{de:'Fettbrandlöscher', uk:'Вогнегасник для жирів'},
+         uk:'Великі пожежі металів гасять порошком для металів або підручними засобами, найкраще сухим піском. Для пожеж рідин лише умовно придатні.',
+         ru:'Крупные пожары металлов тушат порошком для металлов или подручными средствами, лучше всего сухим песком. Для пожаров жидкостей лишь условно пригодны.'}},
+  {g:null, name:{de:'Fettbrandlöscher', uk:'Вогнегасник для жирів', ru:'Огнетушитель для жиров'},
    w:['','','','','j',null,null], fn:[0,0,0,0,0,0,0], quelle8012:true,
    info:{de:'Nicht in Anlage 1 enthalten, sondern nach Merkblatt 8.012 („Tragbare Feuerlöscher“): Fettbrandlöscher sind nur für Brandklasse F geeignet. Das Löschmittel verseift das heiße Fett und bildet eine Sperrschicht. Bei Fettbränden nie Wasser: Fettexplosion! Zu elektrischen Anlagen enthält die Tabelle keine Angabe.',
-         uk:'Не входить до Anlage 1, а наведено за Merkblatt 8.012 («Переносні вогнегасники»): вогнегасники для жирів придатні лише для класу F. Засіб омилює гарячий жир і утворює ізоляційний шар. Жир ніколи не гасити водою: вибух жиру! Щодо електроустановок таблиця даних не містить.'}},
+         uk:'Не входить до Anlage 1, а наведено за Merkblatt 8.012 («Переносні вогнегасники»): вогнегасники для жирів придатні лише для класу F. Засіб омилює гарячий жир і утворює ізоляційний шар. Жир ніколи не гасити водою: вибух жиру! Щодо електроустановок таблиця даних не містить.',
+         ru:'Не входит в Anlage 1, а приведено по Merkblatt 8.012 («Переносные огнетушители»): огнетушители для жиров пригодны только для класса F. Средство омыляет горячий жир и образует изолирующий слой. Жир никогда не тушить водой: взрыв жира! По электроустановкам таблица данных не содержит.'}},
 ];
 
 const SYMBOL = {j:'✓', b:'(✓)', x:'✗', '':'–'};
@@ -233,14 +245,35 @@ const TEXTE = {
     zurueck:'← Назад до «Горіння та гасіння»',
     zurueckLink:'uk/theorie/brennen-loeschen/',
   },
+  ru:{
+    seitentitel:'Огнетушащие вещества и классы пожаров',
+    titel:'🧯 Огнетушащие вещества и классы пожаров',
+    untertitel:'Какое огнетушащее вещество подходит к какому классу пожара?',
+    tabUebersicht:'📋 Обзор', tabQuiz:'🎯 Проверка',
+    mitEl:'Показать электроустановки',
+    hinweisUebersicht:'Нажми на огнетушащее вещество, чтобы увидеть объяснение.',
+    hinweisQuiz:'Нажимай на клетки: ✓ → (✓) → ✗ → – → пусто. Затем «Проверить».',
+    pruefen:'Проверить ✅', aufdecken:'Показать ответы 👀', neu:'Начать заново ↺',
+    ergebnis:(r,n,o)=>`${r} из ${n} правильно`+(o?` · ${o} ещё не заполнено`:''),
+    loeschmittel:'Огнетушащее вещество<span class="de">Löschmittel</span>', brandklassen:'Классы пожаров<span class="de">Brandklassen</span>', elektrisch:'Электроустановки<span class="de">Elektrische Anlagen</span>',
+    legende:{j:'пригодно (geeignet)', b:'условно пригодно (bedingt geeignet)', x:'опасно (gefährlich)', '':'нецелесообразно (nicht zweckmäßig)'},
+    keineAngabe:'н/д',
+    fn1:'¹ Соблюдать безопасные расстояния по DIN VDE 0132!',
+    fn2:'² Пену – только в обесточенных установках (при необходимости обесточить и соседние). Исключение – огнетушители, прошедшие типовые испытания.',
+    infoStart:'<h2>Объяснение</h2>Выбери слева огнетушащее вещество.',
+    quelle:'Источник: Merkblatt für die Feuerwehren Bayerns <a href="https://grafing.feuerwehren.bayern/media/filer_public/98/e1/98e1ae01-4ce8-4355-ae69-bd6cab072533/loschmittel-loschverfahren.pdf">5.002 „Löschmittel – Löschverfahren“</a>, Anlage 1; огнетушители для жиров и углекислотные – по Merkblatt <a href="https://grafing.feuerwehren.bayern/media/filer_public/5b/cf/5bcfd9a8-caff-4473-a97b-6c8404c73f26/tragbare_feuerloescher_version-40.pdf">8.012 „Tragbare Feuerlöscher“</a> (оба SFS Würzburg). Перевод неофициальный.',
+    zurueck:'← Назад к «Горение и тушение»',
+    zurueckLink:'ru/theorie/brennen-loeschen/',
+  },
 };
 
 const LANG_KEY = 'quizLang';
 function startSprache(){
   const param = new URLSearchParams(location.search).get('lang');
-  if(param==='de'||param==='uk') return param;
-  try{ const s = localStorage.getItem(LANG_KEY); if(s==='de'||s==='uk') return s; }catch(e){}
-  return /\/uk\//.test(document.referrer) ? 'uk' : 'de';
+  if(param==='de'||param==='uk'||param==='ru') return param;
+  try{ const s = localStorage.getItem(LANG_KEY); if(s==='de'||s==='uk'||s==='ru') return s; }catch(e){}
+  const m = document.referrer.match(/\/(uk|ru)\//);
+  return m ? m[1] : 'de';
 }
 let lang = startSprache();
 let modus = 'uebersicht';
@@ -249,7 +282,7 @@ let antworten = {};         // Abfrage: "zeile-spalte" -> Wert aus REIHE
 let geprueft = false, aufgedeckt = false;
 
 const txt = v => typeof v==='string' ? v : v[lang];
-const mitDe = v => lang==='de' ? v.de : `${v.uk}<span class="de">${v.de}</span>`;
+const mitDe = v => lang==='de' ? v.de : `${v[lang]}<span class="de">${v.de}</span>`;
 
 function zelleHtml(m, i, s){
   const w = m.w[s];
@@ -273,7 +306,7 @@ function render(){
   const T = TEXTE[lang];
   const kopf1 = `<tr><th colspan="2" rowspan="2">${T.loeschmittel}</th><th colspan="5">${T.brandklassen}</th><th colspan="2" class="el-spalte">${T.elektrisch}</th></tr>`;
   const kopf2 = '<tr>' + SPALTEN.map(s => s.el
-      ? `<th class="el el-spalte">${lang==='de'?s.de:`${s.uk}<small>${s.de}</small>`}</th>`
+      ? `<th class="el el-spalte">${lang==='de'?s.de:`${s[lang]}<small>${s.de}</small>`}</th>`
       : `<th><span class="bk"><b>${s.k}</b><small>${txt(s)}</small></span></th>`).join('') + '</tr>';
   let rumpf = '', letzteGruppe;
   MITTEL.forEach((m, i) => {
@@ -304,7 +337,7 @@ function renderInfo(){
   const box = document.getElementById('info');
   if(aktiv===null){ box.innerHTML = TEXTE[lang].infoStart; return; }
   const m = MITTEL[aktiv];
-  box.innerHTML = `<h2>${txt(m.name)}</h2>${m.info[lang]}` + (lang==='uk' ? `<span class="de">${m.info.de}</span>` : '');
+  box.innerHTML = `<h2>${txt(m.name)}</h2>${m.info[lang]}` + (lang!=='de' ? `<span class="de">${m.info.de}</span>` : '');
 }
 
 // Zu prüfende Felder: alle mit Angabe, elektrische Spalten nur wenn eingeblendet

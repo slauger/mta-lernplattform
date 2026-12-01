@@ -1,8 +1,12 @@
-// Zweisprachigkeit (Deutsch / Ukrainisch) für Quiz und Fragenübersicht.
-// Übersetzungen der Fragen liegen in questions-<katalog>-uk.json ({ "<id>": { question, answers, explanation } }).
-// Im Ukrainisch-Modus wird der deutsche Originaltext klein darunter angezeigt (die Prüfung ist auf Deutsch).
+// Mehrsprachigkeit (Deutsch / Ukrainisch / Russisch) für Quiz und Fragenübersicht.
+// Übersetzungen der Fragen liegen in questions-<katalog>-<sprache>.json ({ "<id>": { question, answers, explanation } }).
+// Im Ukrainisch- und Russisch-Modus wird der deutsche Originaltext klein darunter angezeigt (die Prüfung ist auf Deutsch).
 
 const LANG_STORAGE_KEY = 'quizLang';
+
+// Sprachen mit Namen für den Umschalter; alle außer Deutsch haben Übersetzungsdateien
+const LANGUAGES = { de: 'Deutsch', uk: 'Українська', ru: 'Русский' };
+const TRANSLATED_LANGS = Object.keys(LANGUAGES).filter(lang => lang !== 'de');
 
 const UI_TEXTS = {
     de: {
@@ -137,17 +141,83 @@ const UI_TEXTS = {
         explanation: '💡 Пояснення:',
         imageAlt: 'Зображення до питання',
     },
+    ru: {
+        quizTitle: 'Тест MTA',
+        quizHeading: '🚒 Тест к экзамену MTA',
+        quizSubtitle: 'Интерактивная подготовка к экзамену модульной подготовки звена (MTA)',
+        browseTitle: 'Просмотр вопросов – тест MTA',
+        browseHeading: '📚 Просмотр вопросов',
+        browseSubtitle: 'Все вопросы с ответами для изучения и повторения',
+        exam: 'Экзамен (Prüfung):',
+        groupLernbar: 'Актуально: Feuerwehr-Lernbar (по состоянию на 20.11.2026)',
+        groupArchiv: 'Архив: Prüfungsgenerator (по состоянию на 12.01.2026, устарело)',
+        catalogZwp: 'Промежуточный экзамен (Zwischenprüfung, базовый модуль), 193 вопроса',
+        catalogAbp: 'Итоговый экзамен (Abschlussprüfung, командир звена), 60 вопросов',
+        catalogBasis: 'Базовый модуль (Basismodul), 214 вопросов (старый)',
+        catalogTf: 'Командир звена (Truppführer), 60 вопросов (старый)',
+        sourceLernbar: 'Источник: официальные тренировочные тесты Feuerwehr-Lernbar.Bayern (Государственные пожарные школы Баварии), по состоянию на 20.11.2026. Это актуальный каталог вопросов.',
+        sourceArchiv: 'Архив: каталог вопросов из прежнего генератора экзаменов (Prüfungsgenerator), по состоянию на 12.01.2026. С тех пор многие вопросы и некоторые ответы изменены. Для подготовки используй актуальный каталог!',
+        thema: 'Тема / занятие:',
+        allThemen: 'Все темы',
+        questionCount: 'Количество вопросов:',
+        randomize: 'Перемешать вопросы',
+        randomizeAnswers: 'Перемешать ответы',
+        start: '📝 Начать тест',
+        newOnly: '🆕 Только новые вопросы',
+        wrongOnly: '❌ Только вопросы с ошибками',
+        resetProgress: '🔄 Сбросить прогресс',
+        browseAll: '📚 Просмотреть все вопросы',
+        backOverview: '← Назад к обзору',
+        backOverviewPlain: 'Назад к обзору',
+        toQuiz: '← К интерактивному тесту',
+        progress: 'Прогресс:',
+        quizDone: '🎉 Тест завершён!',
+        allDone: 'Ты прошёл все вопросы.',
+        newQuiz: 'Начать новый тест',
+        questionOf: (i, n) => `Вопрос ${i} из ${n}`,
+        submit: 'Ответить',
+        correct: '✅ Правильно!',
+        wrong: '❌ Неправильно!',
+        moreTheory: '📖 Подробнее в разделе теории →',
+        next: 'Далее →',
+        scoreCorrect: (c, n) => `${c}/${n} правильно`,
+        rightLabel: '✅ Правильно:',
+        wrongLabel: '❌ Неправильно:',
+        skippedLabel: '⏭️ Пропущено:',
+        tip: '💡 Совет:',
+        tipWrong: (n) => `Ты неправильно ответил на ${n} вопрос(ов).`,
+        tipSaved: 'Они автоматически сохраняются для последующего повторения!',
+        reviewWrong: (n) => `❌ Повторить вопросы с ошибками (${n})`,
+        learnProgress: '📊 Прогресс обучения:',
+        seen: '✅ Пройдено:',
+        unseen: '🆕 Новые вопросы:',
+        wrongAnswered: '❌ Неправильные ответы:',
+        loadError: 'Ошибка при загрузке вопросов. Обнови страницу.',
+        loadErrorShort: '❌ Ошибка при загрузке вопросов',
+        loading: 'Загрузка вопросов...',
+        noQuestions: 'Вопросы не найдены!',
+        pickOne: 'Выбери хотя бы один ответ!',
+        allSeen: '🎉 Ты уже прошёл все вопросы!\n\nНажми «Сбросить прогресс», чтобы начать сначала.',
+        noWrong: 'Сохранённых вопросов с ошибками нет!',
+        noWrongThema: 'Сохранённых вопросов с ошибками по этой теме нет!',
+        confirmReset: (name) => `Действительно сбросить твой прогресс обучения для «${name}»?\n\n- Просмотренные вопросы\n- Вопросы с неправильными ответами\n\nЭто действие нельзя отменить!`,
+        resetDone: '✅ Прогресс сброшен!',
+        statsQuestions: (n) => `${n} вопросов`,
+        statsImages: 'С изображениями',
+        explanation: '💡 Пояснение:',
+        imageAlt: 'Изображение к вопросу',
+    },
 };
 
 function detectLang() {
     const param = new URLSearchParams(window.location.search).get('lang');
-    if (param === 'uk' || param === 'de') return param;
+    if (param in LANGUAGES) return param;
     try {
         const saved = localStorage.getItem(LANG_STORAGE_KEY);
-        if (saved === 'uk' || saved === 'de') return saved;
+        if (saved in LANGUAGES) return saved;
     } catch (e) { /* localStorage nicht verfügbar */ }
-    if (document.referrer && document.referrer.includes('/uk/')) return 'uk';
-    return 'de';
+    const fromReferrer = TRANSLATED_LANGS.find(lang => document.referrer && document.referrer.includes(`/${lang}/`));
+    return fromReferrer || 'de';
 }
 
 let currentLang = detectLang();
@@ -161,33 +231,40 @@ function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// Ukrainischer Text mit deutschem Original darunter (im Deutsch-Modus nur Deutsch)
-function bilingual(de, uk) {
-    if (currentLang !== 'uk' || !uk) return de;
-    return `${uk}<span class="de-original" lang="de">${de}</span>`;
+// Übersetzter Text mit deutschem Original darunter (im Deutsch-Modus nur Deutsch)
+function bilingual(de, translated) {
+    if (currentLang === 'de' || !translated) return de;
+    return `${translated}<span class="de-original" lang="de">${de}</span>`;
 }
 
-function qText(question) { return bilingual(question.question, question._uk?.question); }
-function answerText(question, idx) { return bilingual(question.answers[idx], question._uk?.answers?.[idx]); }
-function explanationText(question) { return bilingual(question.explanation, question._uk?.explanation); }
+function tr(question) { return question._tr?.[currentLang]; }
+function qText(question) { return bilingual(question.question, tr(question)?.question); }
+function answerText(question, idx) { return bilingual(question.answers[idx], tr(question)?.answers?.[idx]); }
+function explanationText(question) { return bilingual(question.explanation, tr(question)?.explanation); }
 
-// Lädt die Übersetzungen zu einem Katalog (Fehler → leeres Objekt, d. h. deutscher Fallback)
+// Lädt die Übersetzungen aller Sprachen zu einem Katalog ({ uk: {...}, ru: {...} }).
+// Fehler → leeres Objekt für diese Sprache, d. h. deutscher Fallback.
 async function loadTranslations(catalogFile) {
-    try {
-        const response = await fetch(catalogFile.replace(/\.json$/, '-uk.json'));
-        if (!response.ok) return {};
-        return await response.json();
-    } catch (e) {
-        console.warn('Keine ukrainischen Übersetzungen geladen:', e);
-        return {};
-    }
+    const entries = await Promise.all(TRANSLATED_LANGS.map(async lang => {
+        try {
+            const response = await fetch(catalogFile.replace(/\.json$/, `-${lang}.json`));
+            return [lang, response.ok ? await response.json() : {}];
+        } catch (e) {
+            console.warn(`Keine Übersetzungen (${lang}) geladen:`, e);
+            return [lang, {}];
+        }
+    }));
+    return Object.fromEntries(entries);
 }
 
-// Hängt die Übersetzung als question._uk an (nur wenn die Antwortanzahl passt)
+// Hängt die Übersetzungen als question._tr = { uk, ru } an (je Sprache nur, wenn die Antwortanzahl passt)
 function attachTranslations(questions, translations) {
     questions.forEach(q => {
-        const tr = translations[String(q.id)];
-        q._uk = (tr && Array.isArray(tr.answers) && tr.answers.length === q.answers.length) ? tr : null;
+        q._tr = {};
+        TRANSLATED_LANGS.forEach(lang => {
+            const t = translations[lang]?.[String(q.id)];
+            if (t && Array.isArray(t.answers) && t.answers.length === q.answers.length) q._tr[lang] = t;
+        });
     });
 }
 
@@ -203,13 +280,13 @@ function applyStaticTexts(titleKey) {
     });
 }
 
-// Baut den Umschalter "Deutsch | Українська" in das Element mit der angegebenen ID
+// Baut den Umschalter "Deutsch | Українська | Русский" in das Element mit der angegebenen ID
 function initLangSwitch(containerId, onChange) {
     const container = document.getElementById(containerId);
     container.classList.add('lang-switch');
-    container.innerHTML =
-        '<button type="button" data-lang="de" lang="de">Deutsch</button>' +
-        '<button type="button" data-lang="uk" lang="uk">Українська</button>';
+    container.innerHTML = Object.entries(LANGUAGES)
+        .map(([lang, name]) => `<button type="button" data-lang="${lang}" lang="${lang}">${name}</button>`)
+        .join('');
     container.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
             if (btn.dataset.lang === currentLang) return;
@@ -234,5 +311,5 @@ function updateCatalogSource() {
 function imageSrc(img) { return img.src || `data:${img.mime_type};base64,${img.data}`; }
 
 // Navigationsziele abhängig von der Sprache
-function overviewUrl() { return currentLang === 'uk' ? '../uk/' : '../'; }
+function overviewUrl() { return currentLang === 'de' ? '../' : `../${currentLang}/`; }
 function pageUrl(page) { return `${page}?lang=${currentLang}`; }

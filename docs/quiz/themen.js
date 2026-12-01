@@ -34,8 +34,27 @@ const THEMEN_UK = {
     loescheinsatz: 'Підрозділи під час гасіння (5.6, 9.5–9.10)',
 };
 
+// Russische Bezeichnungen (Kapitelnummern wie im deutschen Ausbildungsplan)
+const THEMEN_RU = {
+    recht:         'Правовые основы и организация (1.0, 2.1, 2.2)',
+    brennen:       'Горение и тушение (3.0, 9.3)',
+    psa:           'СИЗ (PSA) и средства тушения (5.1–5.4)',
+    erstehilfe:    'Первая помощь и спасение (6.1, 5.12)',
+    belastung:     'Физическая и психологическая нагрузка (6.2)',
+    einsatz:       'Поведение на выезде и гигиена (7.1, 7.2)',
+    funk:          'Цифровая радиосвязь (14.1–14.6)',
+    gefahr:        'Поведение при опасности и ABC (8.0, 12.1, 12.2)',
+    fahrzeuge:     'Пожарные автомобили и новые технологии (4.1, 4.2, 13)',
+    knoten:        'Узлы и петли, сигнальные приборы (5.10, 5.13)',
+    absturz:       'Лестницы, спасательное оборудование и страховка от падения (5.9, 5.11, 10.x)',
+    thl:           'Техническая помощь (THL) (5.7, 5.8, 11.x)',
+    wasser:        'Рукава, арматура и водоснабжение (5.5, 9.1, 9.2, 9.4)',
+    loescheinsatz: 'Подразделения при тушении (5.6, 9.5–9.10)',
+};
+
 function themenLabels() {
-    return (typeof currentLang !== 'undefined' && currentLang === 'uk') ? THEMEN_UK : THEMEN;
+    const lang = typeof currentLang !== 'undefined' ? currentLang : 'de';
+    return { uk: THEMEN_UK, ru: THEMEN_RU }[lang] || THEMEN;
 }
 
 // Füllt ein <select> mit allen Themen und übernimmt ?thema=... / ?katalog=... aus der URL.
