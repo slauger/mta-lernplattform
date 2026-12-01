@@ -519,9 +519,10 @@ function shuffleAnswers(question) {
     question.answers = newAnswers;
 
     // Übersetzte Antworten in derselben Reihenfolge mitmischen
-    if (question._uk && Array.isArray(question._uk.answers)) {
-        question._uk = { ...question._uk, answers: shuffledIndices.map(idx => question._uk.answers[idx]) };
-    }
+    Object.keys(question._tr || {}).forEach(lang => {
+        const t = question._tr[lang];
+        question._tr[lang] = { ...t, answers: shuffledIndices.map(idx => t.answers[idx]) };
+    });
 
     // Update correct index/indices
     if (Array.isArray(question.correct)) {

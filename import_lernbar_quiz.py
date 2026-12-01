@@ -5,13 +5,13 @@
 Eingabe: quiz37.json (Zwischenprüfung) und quiz38.json (Abschlussprüfung) aus
 export_lernbar_quiz.py, dazu der Ordner bilder/.
 
-Das Thema ("thema") und vorhandene ukrainische Übersetzungen werden von der
+Das Thema ("thema") und vorhandene Übersetzungen (ukrainisch, russisch) werden von der
 passenden Frage der alten Kataloge (Prüfungsgenerator, Stand 01/2026) übernommen.
 Fragen ohne Gegenstück brauchen einen Eintrag in THEMA_NEU.
 
     python3 import_lernbar_quiz.py unterlagen/lernbar-quiz
 
-Fragen ohne Übersetzung werden in docs/quiz/uebersetzung-offen.json gesammelt.
+Fragen ohne Übersetzung werden je Sprache in docs/quiz/uebersetzung-offen-<sprache>.json gesammelt.
 """
 
 import difflib
@@ -22,6 +22,12 @@ import sys
 from pathlib import Path
 
 QUIZ_DIR = Path(__file__).parent / "docs" / "quiz"
+
+# Übersetzungssprachen mit Vorlage für die Erklärung (Lösung laut Lernbar)
+SPRACHEN = {
+    "uk": "Відповідь згідно з Feuerwehr-Lernbar, тест „{quiz}“ (стан {stand}): {buchstaben}",
+    "ru": "Ответ согласно Feuerwehr-Lernbar, тест „{quiz}“ (по состоянию на {stand}): {buchstaben}",
+}
 BILD_DIR = QUIZ_DIR / "bilder"
 
 KATALOGE = [
@@ -102,9 +108,9 @@ def zuordnen(neu, alt):
     return paare
 
 
-def uebersetzung_uebernehmen(n, a, uk_alt):
+def uebersetzung_uebernehmen(n, a, tr_alt):
     """Alte Übersetzung nur, wenn Frage und alle Antworten unverändert sind."""
-    t = uk_alt.get(str(a["id"]))
+    t = tr_alt.get(str(a["id"]))
     if not t or norm(n["text"]) != norm(a["question"]):
         return None
     alt_antw = {norm(x): i for i, x in enumerate(a["answers"])}
@@ -120,18 +126,21 @@ def uebersetzung_uebernehmen(n, a, uk_alt):
 def main():
     quelle = Path(sys.argv[1] if len(sys.argv) > 1 else "unterlagen/lernbar-quiz")
     BILD_DIR.mkdir(exist_ok=True)
-    offen = {}
+    offen = {lang: {} for lang in SPRACHEN}
     for quiz_id, datei, alt_datei, mehrfach in KATALOGE:
         export = json.loads((quelle / f"quiz{quiz_id}.json").read_text(encoding="utf-8"))
         stand = ".".join(reversed(export["exportiert"].split("-")))  # 2026-11-20 -> 20.11.2026
         quiz_name = export["quiz"]["name"]
         neu = export["fragen"]
         alt = json.loads((QUIZ_DIR / alt_datei).read_text(encoding="utf-8"))
-        uk_alt_pfad = QUIZ_DIR / alt_datei.replace(".json", "-uk.json")
-        uk_alt = json.loads(uk_alt_pfad.read_text(encoding="utf-8")) if uk_alt_pfad.exists() else {}
+        tr_alt = {}
+        for lang in SPRACHEN:
+            pfad = QUIZ_DIR / alt_datei.replace(".json", f"-{lang}.json")
+            tr_alt[lang] = json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
         paare = zuordnen(neu, alt)
 
-        fragen, uk, ohne_thema = [], {}, []
+        fragen, ohne_thema = [], []
+        tr = {lang: {} for lang in SPRACHEN}
         for i, n in enumerate(neu):
             a = paare.get(i)
             thema = THEMA_NEU.get(n["id"]) or (a["thema"] if a else None)
@@ -157,39 +166,44 @@ def main():
                 frage["alte_id"] = a["id"]
             fragen.append(frage)
 
-            t = uebersetzung_uebernehmen(n, a, uk_alt) if a else None
-            if t:
-                uk[str(n["id"])] = t
-            else:
-                offen[str(n["id"])] = {"question": n["text"], "answers": frage["answers"],
-                                        "alte_uebersetzung": uk_alt.get(str(a["id"])) if a else None}
+            for lang in SPRACHEN:
+                t = uebersetzung_uebernehmen(n, a, tr_alt[lang]) if a else None
+                if t:
+                    tr[lang][str(n["id"])] = t
+                else:
+                    offen[lang][str(n["id"])] = {"question": n["text"], "answers": frage["answers"],
+                                                 "alte_uebersetzung": tr_alt[lang].get(str(a["id"])) if a else None}
 
         if ohne_thema:
             raise SystemExit(f"Ohne Thema in {datei}: {ohne_thema}")
         (QUIZ_DIR / datei).write_text(json.dumps(fragen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        uk_pfad = QUIZ_DIR / datei.replace(".json", "-uk.json")
-        if uk_pfad.exists():
-            # bereits übersetzte Fragen behalten
-            for k, v in json.loads(uk_pfad.read_text(encoding="utf-8")).items():
-                if k in offen:
-                    uk[k] = {"question": v["question"], "answers": v["answers"]}
-                    del offen[k]
-        uk = {k: {**v, "explanation": uk_erklaerung(quiz_name, stand, fragen, k)} for k, v in uk.items()}
-        uk_pfad.write_text(json.dumps(uk, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"{datei}: {len(fragen)} Fragen, {len(paare)} mit alter Frage verknüpft, {len(uk)} übersetzt")
+        print(f"{datei}: {len(fragen)} Fragen, {len(paare)} mit alter Frage verknüpft")
+        for lang in SPRACHEN:
+            tr_pfad = QUIZ_DIR / datei.replace(".json", f"-{lang}.json")
+            if tr_pfad.exists():
+                # bereits übersetzte Fragen behalten
+                for k, v in json.loads(tr_pfad.read_text(encoding="utf-8")).items():
+                    if k in offen[lang]:
+                        tr[lang][k] = {"question": v["question"], "answers": v["answers"]}
+                        del offen[lang][k]
+            tr[lang] = {k: {**v, "explanation": erklaerung(lang, quiz_name, stand, fragen, k)}
+                        for k, v in tr[lang].items()}
+            tr_pfad.write_text(json.dumps(tr[lang], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"  {lang}: {len(tr[lang])} übersetzt")
 
-    offen_pfad = QUIZ_DIR / "uebersetzung-offen.json"
-    if offen:
-        offen_pfad.write_text(json.dumps(offen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"{len(offen)} Fragen ohne Übersetzung -> {offen_pfad}")
-    elif offen_pfad.exists():
-        offen_pfad.unlink()
+    for lang in SPRACHEN:
+        offen_pfad = QUIZ_DIR / f"uebersetzung-offen-{lang}.json"
+        if offen[lang]:
+            offen_pfad.write_text(json.dumps(offen[lang], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"{len(offen[lang])} Fragen ohne Übersetzung ({lang}) -> {offen_pfad}")
+        elif offen_pfad.exists():
+            offen_pfad.unlink()
 
 
-def uk_erklaerung(quiz_name, stand, fragen, frage_id):
+def erklaerung(lang, quiz_name, stand, fragen, frage_id):
     frage = next(f for f in fragen if str(f["id"]) == frage_id)
     buchstaben = ", ".join(chr(65 + k) for k in als_liste(frage["correct"]))
-    return f"Відповідь згідно з Feuerwehr-Lernbar, тест „{quiz_name}“ (стан {stand}): {buchstaben}"
+    return SPRACHEN[lang].format(quiz=quiz_name, stand=stand, buchstaben=buchstaben)
 
 
 if __name__ == "__main__":

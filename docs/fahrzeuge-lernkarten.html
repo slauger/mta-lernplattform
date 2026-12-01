@@ -82,6 +82,7 @@
   <div class="lang">
     <button data-lang="de">Deutsch</button>
     <button data-lang="uk">Українська</button>
+    <button data-lang="ru">Русский</button>
   </div>
 </header>
 
@@ -125,7 +126,7 @@
 </footer>
 
 <script>
-// Texte je Sprache. Im ukrainischen Modus steht der deutsche Begriff klein darunter,
+// Texte je Sprache. Im ukrainischen und russischen Modus steht der deutsche Begriff klein darunter,
 // weil Funkverkehr und Prüfung auf Deutsch sind.
 const TEXTE = {
   de: {
@@ -162,64 +163,94 @@ const TEXTE = {
     quelle:'Джерело: кишенькова картка „Funkrufnamen – Auszug“ державних пожежних шкіл Баварії (витяг)',
     footer:'FF Goldkronach · Фото: goldkronach.feuerwehren.bayern · MTA-Lernplattform',
   },
+  ru: {
+    seitentitel:'Автомобили FF Goldkronach – учебные карточки',
+    titel:'🚒 Автомобили FF Goldkronach',
+    untertitel:'Позывной (Funkkennung) и тип автомобиля – чтобы запомнить',
+    tabUebersicht:'📋 Обзор', tabQuiz:'🎯 Проверка',
+    frage:'Какой номер и какой тип?',
+    aufloesen:'Показать ответ 👀', naechstes:'Далее →',
+    karte:(i,n)=>`Карточка ${i} / ${n}`,
+    nummerSuffix:'',
+    schemaTitel:'Как устроен позывной (Funkrufname)',
+    schemaText:`<strong>Florian&nbsp;Goldkronach&nbsp;<span class="k">11</span>/1</strong> &nbsp;→&nbsp;
+      <em>Florian</em> = пожарная команда · <em>Goldkronach</em> = населённый пункт ·
+      <span class="k">11</span> = вид автомобиля (по-немецки говорят „der 11er“) · <em>/1</em> = порядковый номер`,
+    spalteKennzahl:'Код (Kennzahl)', spalteKategorie:'Вид автомобиля (Бавария)',
+    quelle:'Источник: карманная карточка „Funkrufnamen – Auszug“ государственных пожарных школ Баварии (выдержка)',
+    footer:'FF Goldkronach · Фото: goldkronach.feuerwehren.bayern · MTA-Lernplattform',
+  },
 };
 
 // Zweite Teilkennzahl laut Taschenkarte (Auszug, Gruppen 1x–6x)
 const kennzahlen = [
   { k:'10–14', de:'Führungs- &amp; Mannschaftstransportfahrzeuge (KdoW, MZF, ELW, MTW)',
-    uk:'автомобілі керівництва та перевезення особового складу' },
+    uk:'автомобілі керівництва та перевезення особового складу',
+    ru:'автомобили управления и перевозки личного состава' },
   { k:'20–29', de:'Tanklöschfahrzeuge (TLF)',
-    uk:'автоцистерни' },
+    uk:'автоцистерни',
+    ru:'автоцистерны' },
   { k:'30–36', de:'Hubrettungs-, Wechsellader- &amp; Kranfahrzeuge (DLK, WLF, KW)',
-    uk:'автодрабини та підйомники, автомобілі зі змінними кузовами, крани' },
+    uk:'автодрабини та підйомники, автомобілі зі змінними кузовами, крани',
+    ru:'автолестницы и подъёмники, автомобили со сменными кузовами, краны' },
   { k:'40–49', de:'Lösch- &amp; Tragkraftspritzenfahrzeuge (HLF, LF, TSF, MLF)',
-    uk:'пожежні автомобілі для гасіння та автомобілі з переносною мотопомпою' },
+    uk:'пожежні автомобілі для гасіння та автомобілі з переносною мотопомпою',
+    ru:'пожарные автомобили для тушения и автомобили с переносной мотопомпой' },
   { k:'50–59', de:'Gerätewagen &amp; Schlauchwagen (GW-L, GW-A, SW)',
-    uk:'автомобілі з обладнанням і рукавні автомобілі' },
+    uk:'автомобілі з обладнанням і рукавні автомобілі',
+    ru:'автомобили с оборудованием и рукавные автомобили' },
   { k:'60–68', de:'Rüst- &amp; Gerätewagen (RW, Lichtmast, GW-Mess)',
-    uk:'автомобілі технічної допомоги та спеціального обладнання' },
+    uk:'автомобілі технічної допомоги та спеціального обладнання',
+    ru:'автомобили технической помощи и специального оборудования' },
 ];
 
 const fahrzeuge = [
   { nummer:"11", funk:"Florian Goldkronach 11/1", typ:"MZF",
-    name:{de:"Mehrzweckfahrzeug", uk:"багатоцільовий автомобіль"}, bild:"assets/fahrzeuge/11_mzf.webp",
+    name:{de:"Mehrzweckfahrzeug", uk:"багатоцільовий автомобіль", ru:"многоцелевой автомобиль"}, bild:"assets/fahrzeuge/11_mzf.webp",
     zweck:{de:["Mannschaftstransport","Einsatzleitfahrzeug bei örtlichen Einsätzen","Fahrzeug für den Zugführer des 17. Löschzugs (Lkr. Bayreuth)"],
-           uk:["Перевезення особового складу","Автомобіль керівництва під час місцевих викликів","Автомобіль командира взводу 17-го взводу гасіння (17. Löschzug) району Байройт"]} },
+           uk:["Перевезення особового складу","Автомобіль керівництва під час місцевих викликів","Автомобіль командира взводу 17-го взводу гасіння (17. Löschzug) району Байройт"],
+           ru:["Перевозка личного состава","Автомобиль управления при местных вызовах","Автомобиль командира взвода 17-го взвода тушения (17. Löschzug) района Байройт"]} },
   { nummer:"40", funk:"Florian Goldkronach 40/1", typ:"HLF 20/16",
-    name:{de:"Hilfeleistungslöschgruppenfahrzeug", uk:"пожежний автомобіль відділення для гасіння та технічної допомоги"}, bild:"assets/fahrzeuge/40_hlf.webp",
+    name:{de:"Hilfeleistungslöschgruppenfahrzeug", uk:"пожежний автомобіль відділення для гасіння та технічної допомоги", ru:"пожарный автомобиль отделения для тушения и технической помощи"}, bild:"assets/fahrzeuge/40_hlf.webp",
     zweck:{de:["Löschen + technische Hilfeleistung","2.000 L Wassertank","Allradantrieb &amp; Differentialsperren"],
-           uk:["Гасіння + технічна допомога (technische Hilfeleistung)","Бак для води 2 000 л","Повний привід і блокування диференціалів"]} },
+           uk:["Гасіння + технічна допомога (technische Hilfeleistung)","Бак для води 2 000 л","Повний привід і блокування диференціалів"],
+           ru:["Тушение + техническая помощь (technische Hilfeleistung)","Бак для воды 2 000 л","Полный привод и блокировки дифференциалов"]} },
   { nummer:"44", funk:"Florian Goldkronach 44/1", typ:"TSF",
-    name:{de:"Tragkraftspritzenfahrzeug", uk:"автомобіль з переносною мотопомпою"}, bild:"assets/fahrzeuge/44_tsf.webp",
+    name:{de:"Tragkraftspritzenfahrzeug", uk:"автомобіль з переносною мотопомпою", ru:"автомобиль с переносной мотопомпой"}, bild:"assets/fahrzeuge/44_tsf.webp",
     zweck:{de:["Tragkraftspritze + Schläuche","Ehemals Florian Leisau 44/1","Seit 2023 bei der FF Goldkronach"],
-           uk:["Переносна мотопомпа (Tragkraftspritze) + рукави","Раніше Florian Leisau 44/1","З 2023 року у FF Goldkronach"]} },
+           uk:["Переносна мотопомпа (Tragkraftspritze) + рукави","Раніше Florian Leisau 44/1","З 2023 року у FF Goldkronach"],
+           ru:["Переносная мотопомпа (Tragkraftspritze) + рукава","Ранее Florian Leisau 44/1","С 2023 года в FF Goldkronach"]} },
   { nummer:"56", funk:"Florian Goldkronach 56/1", typ:"GW-L2",
-    name:{de:"Gerätewagen Logistik 2", uk:"автомобіль з обладнанням для логістики 2"}, bild:"assets/fahrzeuge/56_gwl2.webp",
+    name:{de:"Gerätewagen Logistik 2", uk:"автомобіль з обладнанням для логістики 2", ru:"автомобиль с оборудованием для логистики 2"}, bild:"assets/fahrzeuge/56_gwl2.webp",
     zweck:{de:["Modul Wasserversorgung (2.000 m B-Schlauch)","Wasserversorgung über lange Wege","Logistik &amp; Materialtransport"],
-           uk:["Модуль водопостачання (2 000 м рукава B)","Водопостачання на великі відстані","Логістика й перевезення матеріалів"]} },
-  { nummer:"–", funk:{de:"Anhänger (Auwärter)", uk:"Причіп (Auwärter)"}, typ:{de:"Transportanhänger", uk:"транспортний причіп"},
-    name:{de:"Sandsackfüllmaschine", uk:"машина для наповнення мішків піском"}, bild:"assets/fahrzeuge/anh_sand.webp",
+           uk:["Модуль водопостачання (2 000 м рукава B)","Водопостачання на великі відстані","Логістика й перевезення матеріалів"],
+           ru:["Модуль водоснабжения (2 000 м рукава B)","Водоснабжение на большие расстояния","Логистика и перевозка материалов"]} },
+  { nummer:"–", funk:{de:"Anhänger (Auwärter)", uk:"Причіп (Auwärter)", ru:"Прицеп (Auwärter)"}, typ:{de:"Transportanhänger", uk:"транспортний причіп"},
+    name:{de:"Sandsackfüllmaschine", uk:"машина для наповнення мішків піском", ru:"машина для наполнения мешков песком"}, bild:"assets/fahrzeuge/anh_sand.webp",
     zweck:{de:["Sandsackfüllmaschine des Landkreises","Einsatz bei Hochwasser / Starkregen"],
-           uk:["Машина для наповнення мішків піском (Sandsackfüllmaschine) району","Застосування під час повені / сильної зливи"]} },
-  { nummer:"–", funk:{de:"Anhänger (Brenderup)", uk:"Причіп (Brenderup)"}, typ:{de:"Transportanhänger", uk:"транспортний причіп"},
-    name:{de:"Allzweck-Anhänger", uk:"універсальний причіп"}, bild:"assets/fahrzeuge/anh_brenderup.webp",
+           uk:["Машина для наповнення мішків піском (Sandsackfüllmaschine) району","Застосування під час повені / сильної зливи"],
+           ru:["Машина для наполнения мешков песком (Sandsackfüllmaschine) района","Применение при наводнении / сильном ливне"]} },
+  { nummer:"–", funk:{de:"Anhänger (Brenderup)", uk:"Причіп (Brenderup)", ru:"Прицеп (Brenderup)"}, typ:{de:"Transportanhänger", uk:"транспортний причіп"},
+    name:{de:"Allzweck-Anhänger", uk:"універсальний причіп", ru:"универсальный прицеп"}, bild:"assets/fahrzeuge/anh_brenderup.webp",
     zweck:{de:["Allgemeiner Transport (Schläuche, Sandsäcke)","Spende der Firma SMB Goldkronach"],
-           uk:["Загальні перевезення (рукави, мішки з піском)","Подарунок фірми SMB Goldkronach"]} },
+           uk:["Загальні перевезення (рукави, мішки з піском)","Подарунок фірми SMB Goldkronach"],
+           ru:["Общие перевозки (рукава, мешки с песком)","Подарок фирмы SMB Goldkronach"]} },
 ];
 
-// --- Sprache: ?lang=, sonst gespeicherte Wahl (gemeinsam mit dem Quiz), sonst Herkunft von /uk/ ---
+// --- Sprache: ?lang=, sonst gespeicherte Wahl (gemeinsam mit dem Quiz), sonst Herkunft von /uk/ bzw. /ru/ ---
 const LANG_KEY = 'quizLang';
 function startSprache(){
   const param = new URLSearchParams(location.search).get('lang');
-  if(param==='de'||param==='uk') return param;
-  try{ const s = localStorage.getItem(LANG_KEY); if(s==='de'||s==='uk') return s; }catch(e){}
-  return /\/uk\//.test(document.referrer) ? 'uk' : 'de';
+  if(param==='de'||param==='uk'||param==='ru') return param;
+  try{ const s = localStorage.getItem(LANG_KEY); if(s==='de'||s==='uk'||s==='ru') return s; }catch(e){}
+  const m = document.referrer.match(/\/(uk|ru)\//);
+  return m ? m[1] : 'de';
 }
 let lang = startSprache();
 
-// Wert in aktueller Sprache; im ukrainischen Modus mit deutschem Original darunter
+// Wert in aktueller Sprache; im ukrainischen/russischen Modus mit deutschem Original darunter
 const txt = v => typeof v==='string' ? v : v[lang];
-const mitDe = v => (typeof v==='string' || lang==='de') ? txt(v) : `${v.uk}<span class="de">${v.de}</span>`;
+const mitDe = v => (typeof v==='string' || lang==='de') ? txt(v) : `${v[lang]}<span class="de">${v.de}</span>`;
 
 // --- Übersicht rendern ---
 const grid = document.getElementById('uebersicht');
@@ -245,7 +276,7 @@ function renderUebersicht(){
 
 function renderSchema(){
   const T = TEXTE[lang];
-  const zeilen = kennzahlen.map(z=>`<tr><td class="k">${z.k}</td><td>${lang==='de' ? z.de : `${z.uk}<span class="de">${z.de}</span>`}</td></tr>`).join('');
+  const zeilen = kennzahlen.map(z=>`<tr><td class="k">${z.k}</td><td>${lang==='de' ? z.de : `${z[lang]}<span class="de">${z.de}</span>`}</td></tr>`).join('');
   document.getElementById('schema-tabelle').innerHTML =
     `<tr><th>${T.spalteKennzahl}</th><th>${T.spalteKategorie}</th></tr>${zeilen}`;
 }

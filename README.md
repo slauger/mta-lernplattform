@@ -4,6 +4,8 @@ Vollständiges Lern- und Übungsdokument für die **Modulare Truppausbildung (MT
 
 ## Über dieses Projekt
 
+Die Seite ist auf Deutsch, Ukrainisch und Russisch verfügbar (Seiten als `*.uk.md` / `*.ru.md`, Quiz-Übersetzungen als `questions-*-uk.json` / `questions-*-ru.json`).
+
 Dieses Repository enthält eine umfassende MTA-Vorbereitung mit:
 
 - **Theorie**: Alle relevanten Themen (Brennen & Löschen, Fahrzeuge, Recht, Einsatz & Funk)
@@ -55,7 +57,7 @@ Dieses Repository enthält eine umfassende MTA-Vorbereitung mit:
 #### Fragenkatalog aktualisieren
 
 1. `python3 export_lernbar_quiz.py unterlagen/lernbar-quiz 37 38` – exportiert Fragen und Lösungen der Lernbar-Quiz (eigener Lernbar-Account in `~/.lernbar.env`, im venv mit `requests`). `unterlagen/` ist von Git ausgeschlossen.
-2. `python3 import_lernbar_quiz.py unterlagen/lernbar-quiz` – schreibt `docs/quiz/questions-lernbar-*.json`, übernimmt Themen und Übersetzungen unveränderter Fragen. Neue Fragen ohne Gegenstück brauchen ein Thema in `THEMA_NEU`, fehlende Übersetzungen landen in `docs/quiz/uebersetzung-offen.json`.
+2. `python3 import_lernbar_quiz.py unterlagen/lernbar-quiz` – schreibt `docs/quiz/questions-lernbar-*.json`, übernimmt Themen und Übersetzungen unveränderter Fragen. Neue Fragen ohne Gegenstück brauchen ein Thema in `THEMA_NEU`, fehlende Übersetzungen landen je Sprache in `docs/quiz/uebersetzung-offen-uk.json` bzw. `-ru.json`.
 3. Die Archiv-Kataloge stammen aus `extract_any_exam.py` (früherer Prüfungsgenerator, nicht mehr erreichbar) und `tag_themen.py`.
 
 ### 🏠 Goldkronach-spezifisch

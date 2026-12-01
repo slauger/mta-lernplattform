@@ -84,6 +84,43 @@ plugins:
             Lernfortschritt: Прогрес навчання
             Fortschritt dokumentieren: Відстежувати прогрес
 
+        - locale: ru
+          name: Русский
+          build: true
+          site_name: MTA – подготовка · Добровольная пожарная команда Гольдкронах
+          nav_translations:
+            Start: Начало
+            Lehrgangstermine: Занятия курса
+            "11.11. – Einführung & Recht": "11.11 – Введение и право"
+            "19.11. – Brennen & Löschen": "19.11 – Горение и тушение"
+            Einführung: Введение
+            Orientierung & MTA: Ориентация и MTA
+            Begriffe & Abkürzungen: Термины и сокращения
+            MTA-Module & Unterlagen: Модули MTA и материалы
+            Theorie: Теория
+            Ziele, Aufgaben & Werte: Цели, задачи и ценности
+            Brennen & Löschen: Горение и тушение
+            Fahrzeuge & Geräte: Автомобили и оборудование
+            Recht & Sicherheit: Право и безопасность
+            Einsatz & Funk: Выезд и радиосвязь
+            Einheiten im Löscheinsatz: Подразделения при тушении
+            Löschwasserversorgung: Водоснабжение для тушения
+            Technische Hilfeleistung: Техническая помощь
+            Leitern & Absturzsicherung: Лестницы и страховка от падения
+            Verhalten bei Gefahr & ABC: Поведение при опасности и РХБ
+            Erste Hilfe & Belastung: Первая помощь и нагрузка
+            Praxis: Практика
+            Knoten & Stiche: Узлы (Knoten & Stiche)
+            Übungen zuhause: Упражнения дома
+            Materialliste: Список снаряжения
+            Prüfung: Экзамен
+            Prüfungsfragen: Вопросы к экзамену
+            Goldkronach: Гольдкронах
+            Lokale Besonderheiten: Местные особенности
+            Ressourcen: Ресурсы
+            Bücher, Links & Videos: Книги, ссылки и видео
+            Lernfortschritt: Прогресс обучения
+            Fortschritt dokumentieren: Отслеживать прогресс
 markdown_extensions:
   - admonition
   - pymdownx.details
