@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{#- Progressive Web App: Manifest der Seitensprache, damit die App in dieser Sprache installiert wird -#}
+{% block extrahead %}
+  {%- set pwa_lang = config.theme.language if config.theme.language in ["de", "uk", "ru"] else "de" %}
+  {%- set pwa_titles = {"de": "MTA Lernen", "uk": "MTA навчання", "ru": "MTA обучение"} %}
+  <link rel="manifest" href="{{ base_url }}/manifest-{{ pwa_lang }}.webmanifest">
+  <link rel="apple-touch-icon" href="{{ base_url }}/assets/pwa/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ pwa_titles[pwa_lang] }}">
+{% endblock %}

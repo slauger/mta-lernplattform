@@ -5,7 +5,9 @@ site_author: Feuerwehr Goldkronach
 
 theme:
   name: material
+  custom_dir: overrides
   language: de
+  favicon: assets/pwa/icons/favicon.png
   palette:
     # Light mode
     - media: "(prefers-color-scheme: light)"
@@ -173,6 +175,15 @@ nav:
       - Bücher, Links & Videos: ressourcen.md
   - Lernfortschritt:
       - Fortschritt dokumentieren: lernfortschritt.md
+
+hooks:
+  - hooks/pwa.py
+
+extra_css:
+  - assets/pwa/pwa.css
+
+extra_javascript:
+  - assets/pwa/pwa.js
 
 extra:
   social:

@@ -80,6 +80,17 @@ Dieses Repository enthält eine umfassende MTA-Vorbereitung mit:
 - Wochen-Tracker
 - Prüfungsfragen-Tracker
 
+### 📱 App (PWA)
+
+Die Seite lässt sich auf iOS und Android als App installieren:
+
+- Beim ersten Besuch wählt man die Sprache (Deutsch, Українська, Русский), danach wird die App in genau dieser Sprache angeboten. Jede Sprache hat ein eigenes Manifest (`manifest-de/uk/ru.webmanifest`) mit eigener App-ID und Startseite.
+- Android/Chrome: Knopf „Jetzt installieren“. iOS: Teilen → „Zum Home-Bildschirm“ (Anleitung erscheint im Dialog).
+- In der installierten App ist die Sprache fest. Lerninhalte, Quiz, Lernkarten und Löschmittel-Matrix der Sprache werden komplett offline gespeichert (rund 20 MB).
+- Updates: Nach jedem Deploy erkennt die App die neue Version und zeigt „Aktualisieren“. Geladen werden nur geänderte Dateien. Über „App-Info“ (ⓘ im Kopf) lässt sich auch von Hand nach Updates suchen.
+
+Technik: `hooks/pwa.py` erzeugt beim Build die Manifeste und den Service Worker (`sw.js` aus `hooks/sw.template.js`, Version = Hash über alle Dateien). Oberfläche in `docs/assets/pwa/` (`pwa.js`, `pwa.css`), Icons aus `docs/assets/pwa/icons/icon.svg` (z. B. `rsvg-convert -w 512 -h 512 icon.svg -o icon-512.png`).
+
 ---
 
 ## Lizenz
