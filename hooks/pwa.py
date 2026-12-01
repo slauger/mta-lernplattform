@@ -118,11 +118,18 @@ def on_post_build(config, **kwargs):
         gesamt.update(f"{rel}:{inhalt}\n".encode())
         dateien[_sprache_der_datei(rel) or "common"][rel] = inhalt
 
+    # Externe Skripte, die Material bei Bedarf nachlädt (Mermaid für Diagramme)
+    extern = sorted({
+        url for bundle in site.glob("assets/javascripts/bundle.*.min.js")
+        for url in re.findall(r"https://unpkg\.com/mermaid@[^\"'`]+\.js", bundle.read_text(encoding="utf-8"))
+    })
+
     vorlage = (HOOK_DIR / "sw.template.js").read_text(encoding="utf-8")
     kopf = (
         "// Automatisch erzeugt von hooks/pwa.py – nicht von Hand bearbeiten.\n"
         f"const VERSION = {json.dumps(gesamt.hexdigest()[:12])};\n"
         f"const BASE = {json.dumps(basis)};\n"
-        f"const PRECACHE = {json.dumps(dateien, separators=(',', ':'))};\n\n"
+        f"const PRECACHE = {json.dumps(dateien, separators=(',', ':'))};\n"
+        f"const EXTERNAL = {json.dumps(extern)};\n\n"
     )
     (site / "sw.js").write_text(kopf + vorlage, encoding="utf-8")

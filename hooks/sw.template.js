@@ -1,4 +1,4 @@
-// Service Worker der MTA-Lernplattform (Vorlage; VERSION, BASE und PRECACHE ergänzt hooks/pwa.py)
+// Service Worker der MTA-Lernplattform (Vorlage; VERSION, BASE, PRECACHE und EXTERNAL ergänzt hooks/pwa.py)
 //
 // - Im Browser werden besuchte Seiten nur nebenbei zwischengespeichert (Netz zuerst).
 // - In der installierten App lädt die Seite den kompletten Inhalt der App-Sprache
@@ -10,7 +10,7 @@ const RUNTIME_CACHE = 'mta-runtime';
 const META_CACHE = 'mta-meta';
 const META_LANGS = `${BASE}__pwa/langs`;
 const META_HASHES = `${BASE}__pwa/hashes`;
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const EXTERNAL_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com'];
 
 // --- Hilfsfunktionen ---
 
@@ -91,6 +91,17 @@ async function fillCache(langs, notify) {
         }
     }
     await Promise.all(Array.from({ length: 6 }, worker));
+
+    // Externe Skripte (Mermaid) für Diagramme ohne Internet
+    const runtime = await caches.open(RUNTIME_CACHE);
+    for (const url of EXTERNAL) {
+        try {
+            if (!(await runtime.match(url))) {
+                const response = await fetch(url, { mode: 'cors' });
+                if (response.ok) await runtime.put(url, response);
+            }
+        } catch (err) { /* beim nächsten Start erneut */ }
+    }
     return { total, failed };
 }
 
@@ -183,8 +194,8 @@ async function handle(request) {
     }
 }
 
-// Schriften von Google: aus dem Cache, im Hintergrund aktualisieren
-async function handleFont(request) {
+// Schriften von Google und Mermaid: aus dem Cache, im Hintergrund aktualisieren
+async function handleExternal(request) {
     const cache = await caches.open(RUNTIME_CACHE);
     const cached = await cache.match(request);
     const update = fetch(request).then(response => {
@@ -198,8 +209,8 @@ self.addEventListener('fetch', event => {
     const { request } = event;
     if (request.method !== 'GET') return;
     const url = new URL(request.url);
-    if (FONT_HOSTS.includes(url.hostname)) {
-        event.respondWith(handleFont(request));
+    if (EXTERNAL_HOSTS.includes(url.hostname)) {
+        event.respondWith(handleExternal(request));
     } else if (url.origin === self.location.origin && url.pathname.startsWith(BASE)
                && !url.pathname.endsWith('/sw.js')) {
         event.respondWith(handle(request));
