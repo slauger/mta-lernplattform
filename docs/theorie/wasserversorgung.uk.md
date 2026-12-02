@@ -52,14 +52,20 @@
 
 Табличка **біла з червоною облямівкою** і чорним написом.
 
-```
-   ┌───────────────────┐
-   │       H 100       │   ← H = гідрант, 100 = умовний діаметр труби в мм
-   │  1,5  ┃           │   ← 1,5 м ліворуч (якщо дивитися на табличку)
-   │ ━━━━━━╋━━━━━━     │
-   │       ┃ 4,2       │   ← 4,2 м перед табличкою
-   └───────────────────┘
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" width="520" height="190" role="img" aria-label="Табличка гідранта H 100 з розмірами 1,5 і 4,2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <rect x="10" y="10" width="200" height="170" rx="10" fill="#fff" stroke="#d32f2f" stroke-width="8"/>
+  <text x="110" y="62" text-anchor="middle" font-size="40" font-weight="700" fill="#000">H 100</text>
+  <line x1="40" y1="122" x2="180" y2="122" stroke="#000" stroke-width="6"/>
+  <line x1="110" y1="86" x2="110" y2="160" stroke="#000" stroke-width="6"/>
+  <text x="76" y="112" text-anchor="middle" font-size="24" font-weight="700" fill="#000">1,5</text>
+  <text x="144" y="152" text-anchor="middle" font-size="24" font-weight="700" fill="#000">4,2</text>
+  <line x1="222" y1="48" x2="246" y2="48" stroke="currentColor" stroke-width="2"/>
+  <line x1="222" y1="104" x2="246" y2="104" stroke="currentColor" stroke-width="2"/>
+  <line x1="222" y1="152" x2="246" y2="152" stroke="currentColor" stroke-width="2"/>
+  <text x="254" y="44" font-size="15" fill="currentColor"><tspan x="254" dy="0">H = гідрант, 100 = умовний</tspan><tspan x="254" dy="18">діаметр труби в мм</tspan></text>
+  <text x="254" y="100" font-size="15" fill="currentColor"><tspan x="254" dy="0">1,5 м ліворуч</tspan><tspan x="254" dy="18">(якщо дивитися на табличку)</tspan></text>
+  <text x="254" y="157" font-size="15" fill="currentColor"><tspan x="254" dy="0">4,2 м перед табличкою</tspan></text>
+</svg>
 
 !!! example "Як читати"
     Ти стоїш перед табличкою і дивишся на неї. Тоді гідрант розташований на **1,5 м ліворуч** і на **4,2 м перед табличкою**, тобто від таблички в твій бік. Відстань від таблички до гідранта не повинна перевищувати 10 м (DIN 4066, так само Werknorm WN 314 берлінського водоканалу).
@@ -144,13 +150,25 @@
 
 ### Прокладання всмоктувальної лінії (Aufbau der Saugleitung) {#aufbau-der-saugleitung}
 
-```
-   Насос ◄═══ всмокт. рукав A ═══ всмокт. рукав A ═══╗
-                                                     ║
-                       поверхня води  ~~~~~~~~~~~~~~~║~~~~~~~
-                                                     ║  мін. 30 см
-                                                 [всмокт. сітка]
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="Всмоктувальна лінія: насос, два всмоктувальні рукави A, всмоктувальна сітка щонайменше на 30 см нижче поверхні води" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <path d="M0 96 H250 L280 150" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.5"/>
+  <rect x="236" y="150" width="244" height="120" fill="#1e88e5" fill-opacity="0.15"/>
+  <path d="M236 150 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1e88e5" stroke-width="2.5"/>
+  <rect x="16" y="46" width="86" height="50" rx="6" fill="#d32f2f"/>
+  <text x="59" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Насос</text>
+  <path d="M102 66 H316 Q330 66 330 80 V214" fill="none" stroke="#546e7a" stroke-width="9" stroke-linecap="round"/>
+  <rect x="204" y="58" width="10" height="16" rx="2" fill="#263238"/>
+  <rect x="318" y="214" width="24" height="28" rx="3" fill="#263238" stroke="#90a4ae" stroke-width="1.5"/>
+  <path d="M322 220 h16 M322 226 h16 M322 232 h16 M322 238 h16" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="153" y="50" text-anchor="middle" font-size="14" fill="currentColor">всмокт. рукав A</text>
+  <text x="344" y="112" font-size="14" fill="currentColor">всмокт. рукав A</text>
+  <text x="470" y="140" text-anchor="end" font-size="14" fill="#1e88e5">поверхня води</text>
+  <line x1="380" y1="152" x2="380" y2="212" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="372" y1="152" x2="388" y2="152" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="372" y1="214" x2="388" y2="214" stroke="currentColor" stroke-width="1.5"/>
+  <text x="394" y="188" font-size="14" font-weight="600" fill="currentColor">мін. 30 см</text>
+  <text x="350" y="256" font-size="14" fill="currentColor">всмокт. сітка</text>
+</svg>
 
 | Хто | Завдання |
 |-----|----------|

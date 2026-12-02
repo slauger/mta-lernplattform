@@ -32,17 +32,13 @@
 
 Щоб вогонь міг горіти, потрібні **три умови**:
 
-```
-     Горюча речовина
-              / \
-             /   \
-            /     \
-           /       \
-          /         \
-         /  ВОГОНЬ   \
-        /_____________\
-     Кисень          Тепло
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" role="img" aria-label="Трикутник горіння: горюча речовина, кисень і тепло дають вогонь" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <polygon points="180,44 56,214 304,214" fill="#e53935" fill-opacity="0.12" stroke="#e53935" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="28" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Горюча речовина</text>
+  <text x="56" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Кисень</text>
+  <text x="304" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Тепло</text>
+  <text x="180" y="166" text-anchor="middle" font-size="24" font-weight="700" fill="#e53935">ВОГОНЬ</text>
+</svg>
 
 1. **Горюча речовина** (brennbarer Stoff)
 2. **Кисень** (Sauerstoff)

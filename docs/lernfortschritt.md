@@ -161,13 +161,12 @@ git commit -m "Woche 2: Brandklassen gelernt, Knoten geübt"
 - **Done**: Was du abgeschlossen hast
 
 **Beispiel-Board:**
-```
-| Todo             | In Progress      | Done                  |
-|------------------|------------------|-----------------------|
-| - Fahrzeugkunde  | - Brandklassen   | - Mastwurf            |
-| - Funksprüche    | - Fitness 3x/Wo  | - Einführung gelesen  |
-| - Prüfungsfragen |                  | - Begriffe (50 Stück) |
-```
+
+| Todo | In Progress | Done |
+|------|-------------|------|
+| Fahrzeugkunde | Brandklassen | Mastwurf |
+| Funksprüche | Fitness 3x/Wo | Einführung gelesen |
+| Prüfungsfragen | | Begriffe (50 Stück) |
 
 ### Spreadsheet (Excel / Google Sheets)
 

@@ -32,17 +32,13 @@ Feuer kommt in drei Erscheinungsformen vor: **Flamme** (z. B. Gasfeuerzeug), **G
 
 Damit ein Feuer brennen kann, braucht es **drei Voraussetzungen**:
 
-```
-        Brennbarer Stoff
-              / \
-             /   \
-            /     \
-           /       \
-          /         \
-         /   FEUER   \
-        /_____________\
-   Sauerstoff        Wärme
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" role="img" aria-label="Verbrennungsdreieck: Brennbarer Stoff, Sauerstoff und Wärme ergeben Feuer" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <polygon points="180,44 56,214 304,214" fill="#e53935" fill-opacity="0.12" stroke="#e53935" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="28" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Brennbarer Stoff</text>
+  <text x="56" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Sauerstoff</text>
+  <text x="304" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Wärme</text>
+  <text x="180" y="166" text-anchor="middle" font-size="24" font-weight="700" fill="#e53935">FEUER</text>
+</svg>
 
 1. **Brennbarer Stoff**
 2. **Sauerstoff**

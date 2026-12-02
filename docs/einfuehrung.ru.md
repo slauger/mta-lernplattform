@@ -66,22 +66,15 @@ graph LR
 
 Противопожарная защита (abwehrender Brandschutz) и техническая помощь (technischer Hilfsdienst) – это **обязательная задача общины** (Pflichtaufgabe der Gemeinde). Для этого община должна **создавать, оснащать и содержать** пожарные команды.
 
-```
-Государство (Landrat / Landratsamt – глава района / районная администрация)
-    ↓
-Kreisbrandrat (KBR)
-    ↓
-Kreisbrandinspektor (KBI) – инспекционный округ
-    ↓
-Kreisbrandmeister (KBM)
-
-Община (Gemeinde) → добровольная пожарная команда Goldkronach
-    ↓
-Командир (Kommandant)
-    ↓
-Взводы (Züge, только в больших командах) / отделения (Gruppen) / полуотделения (Staffeln)
-    ↓
-Звенья (Trupps: командир звена + боец звена)
+```mermaid
+flowchart TD
+    S1["Государство<br/>Landrat / Landratsamt<br/>(глава района / районная администрация)"] --> S2["Kreisbrandrat (KBR)"]
+    S2 --> S3["Kreisbrandinspektor (KBI)<br/>инспекционный округ"]
+    S3 --> S4["Kreisbrandmeister (KBM)"]
+    G1["Община (Gemeinde)"] --> G2["Добровольная пожарная команда Goldkronach"]
+    G2 --> G3["Командир (Kommandant)"]
+    G3 --> G4["Взводы (Züge, только в больших командах)<br/>отделения (Gruppen) / полуотделения (Staffeln)"]
+    G4 --> G5["Звенья (Trupps)<br/>командир звена + боец звена"]
 ```
 
 **Пожарные союзы** (Feuerwehrverbände: районный, окружной и земельный) **не** входят в эту цепочку командования. Они представляют интересы пожарных команд.

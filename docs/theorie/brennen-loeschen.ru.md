@@ -32,17 +32,13 @@
 
 Чтобы огонь мог гореть, нужны **три условия**:
 
-```
-     Горючее вещество
-              / \
-             /   \
-            /     \
-           /       \
-          /         \
-         /   ОГОНЬ   \
-        /_____________\
-     Кислород        Тепло
-```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" role="img" aria-label="Треугольник горения: горючее вещество, кислород и тепло дают огонь" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" style="max-width:100%;height:auto;display:block;margin:1em auto">
+  <polygon points="180,44 56,214 304,214" fill="#e53935" fill-opacity="0.12" stroke="#e53935" stroke-width="4" stroke-linejoin="round"/>
+  <text x="180" y="28" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Горючее вещество</text>
+  <text x="56" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Кислород</text>
+  <text x="304" y="244" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">Тепло</text>
+  <text x="180" y="166" text-anchor="middle" font-size="24" font-weight="700" fill="#e53935">ОГОНЬ</text>
+</svg>
 
 1. **Горючее вещество** (brennbarer Stoff)
 2. **Кислород** (Sauerstoff)
